@@ -306,13 +306,16 @@ async fn ws_handler(
                         let _ = session.close(reason).await;
                         break;
                     }
-                    other => {
-                        println!("ws other arm user={} conn={} value={:?}", user_id, conn_id, other);
-                        // temporarily break so the server doesn't hang while you test
+                    Some(Ok(_)) => {}
+                    Some(Err(e)) => {
+                        println!("ws error user={}: {:?}", user_id, e);
                         break;
                     }
+                    None => {
+                        println!("ws stream ended user={}", user_id);
+                        break;
+                    }}
                 }
-            }
         }
         socket_registry.remove(claims.family_id, conn_id);
         // println!("socket closed {}", user_id);
