@@ -306,7 +306,11 @@ async fn ws_handler(
                         let _ = session.close(reason).await;
                         break;
                     }
-                    _ => {}
+                    other => {
+                        println!("ws other arm user={} conn={} value={:?}", user_id, conn_id, other);
+                        // temporarily break so the server doesn't hang while you test
+                        break;
+                    }
                 }
             }
         }
