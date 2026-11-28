@@ -507,14 +507,6 @@ async fn main() -> std::io::Result<()> {
         data_encrypt_key,
     };
 
-    actix_web::rt::spawn(async move {
-        let mut counter = 0;
-        loop {
-            let _ = tokio::time::sleep(Duration::from_secs(1)).await;
-            println!("tick {}", counter);
-            counter = counter + 1;
-        }
-    });
     println!("AppState created - Running server");
     // run
     HttpServer::new(move || {
