@@ -151,7 +151,7 @@ pub struct MonthValuesStruct {
 
 #[derive(Deserialize, Serialize, Debug)]
 pub struct UserListRequest {
-    pub width: i32,
+    pub width: f32,
     pub date: NaiveDate,
     pub zoom: ZoomLevel,
 }

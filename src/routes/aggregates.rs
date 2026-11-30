@@ -135,7 +135,7 @@ pub async fn get_list(
     dek: &Dek,
     date: NaiveDate,
     zoom: ZoomLevel,
-    width: i32,
+    width: f32,
 ) -> Result<ValuesOrImage, actix_web::Error> {
     let year = date.year();
     let month = date.month();

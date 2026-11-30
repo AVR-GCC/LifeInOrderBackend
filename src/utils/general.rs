@@ -255,9 +255,10 @@ pub async fn get_user_values_dates_map(
 
 pub fn create_period_image(
     data: UserListResponse,
-    total_width: i32,
+    total_width_f: f32,
     row_height: i32,
 ) -> Result<Vec<u8>, Box<dyn std::error::Error>> {
+    let total_width: i32 = total_width_f.round() as i32;
     // Parse hex color to RGB
     fn parse_color(color_str: &Option<String>) -> Rgb<u8> {
         match color_str {
