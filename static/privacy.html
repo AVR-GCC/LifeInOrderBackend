@@ -42,7 +42,7 @@
   <h1>Privacy Policy for LifeInOrder</h1>
 
   <p class="updated">
-    <strong>Last updated:</strong> September 3, 2026
+    <strong>Last updated:</strong> November 30, 2026
   </p>
 
   <p>
@@ -70,11 +70,13 @@
   <ul>
     <li>
       Information associated with your account, such as your email address
-      or other authentication information.
+      and a salted hash of your password (we never store your password in
+      readable form).
     </li>
     <li>
       Habits and other personal information that you enter into the
-      application.
+      application, including habit names, color options and their labels,
+      and the values you record for each day.
     </li>
     <li>
       Journal entries and notes.
@@ -89,6 +91,11 @@
       Other information that you voluntarily enter into LifeInOrder.
     </li>
   </ul>
+
+  <p>
+    The application also stores session tokens on your device so that you
+    can remain signed in.
+  </p>
 
   <p>
     We collect information that is necessary to provide the functionality of
@@ -127,7 +134,14 @@
 
   <p>
     We use account authentication and access controls to help ensure that
-    users can access only the data associated with their own accounts.
+    users can access only the data associated with their own accounts. Your
+    content is not visible to other users. However, because our servers
+    decrypt your content in order to operate the application (see Section 4),
+    authorized operators with access to our production systems and encryption
+    keys could technically access it. We restrict such access.
+  </p>
+
+  <p>
     You should nevertheless avoid entering information into the application
     that you do not want stored on our servers.
   </p>
@@ -146,10 +160,40 @@
   </p>
 
   <p>
-    At present, information stored in our database is not individually
-    encrypted at the database-field level. Access to the database and
-    application infrastructure is restricted and protected through
-    appropriate access controls.
+    The following information is encrypted by our servers before it is
+    written to our database, using AES-256 encryption with a separate
+    encryption key for each user:
+  </p>
+
+  <ul>
+    <li>The names of your habits.</li>
+    <li>The labels and colors of the options of your color-type habits.</li>
+    <li>The text you enter as values for text-type habits.</li>
+  </ul>
+
+  <p>
+    Each user's encryption key is itself encrypted with a master key that is
+    stored separately from the database, in our hosting provider's secrets
+    management. Passwords are never stored in readable form; they are stored
+    only as salted hashes.
+  </p>
+
+  <p>
+    This is server-side encryption, not end-to-end encryption. Our servers
+    decrypt your content in order to show it to you and to operate the
+    application, so we are technically able to access it. The encryption
+    protects your content if the database or its backups are exposed on
+    their own.
+  </p>
+
+  <p>
+    Some information is not encrypted at the field level and is protected by
+    access controls instead. This includes your email address and account
+    information, and the structure of your data: how many habits you have,
+    their type, display width and order, the dates on which you record
+    values, and which option you select for a habit on a given day. For
+    color-type habits, the stored record identifies the selected option but
+    not its meaning, because the option's label and color are encrypted.
   </p>
 
   <p>
@@ -185,9 +229,24 @@
 
   <p>
     When you request deletion of your account, we will delete the account
-    and associated user data, except where retention is required or permitted
-    by law for legitimate purposes such as security, fraud prevention, or
-    legal compliance.
+    and associated user data, including the encryption key associated with
+    your data, except where retention is required or permitted by law for
+    legitimate purposes such as security, fraud prevention, or legal
+    compliance.
+  </p>
+
+  <p>
+    Deleted data may remain in backups until they are overwritten in the
+    normal course of our backup rotation. Because your encryption key is
+    deleted along with your account, encrypted content remaining in backups
+    cannot be read.
+  </p>
+
+  <p>
+    If you start creating an account but do not confirm your email address,
+    the information you provided (your email address and a salted hash of
+    your password) is held temporarily and deleted automatically if the
+    confirmation is not completed within a limited period.
   </p>
 
   <h2>7. Account and Data Deletion</h2>
@@ -243,8 +302,8 @@
   <p>
     <strong>LifeInOrder</strong><br>
     <strong>Email:</strong>
-    <a href="mailto:ogoun.d@gmail.com">
-      ogoun.d@gmail.com
+    <a href="mailto:bar@life-in-order.com">
+      bar@life-in-order.com
     </a>
   </p>
 
